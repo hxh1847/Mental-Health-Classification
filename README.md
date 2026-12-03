@@ -1,25 +1,21 @@
-# Predicting Depression: Exploring Mental Health through Machine Learning
-
-
-* **One Sentence Summary** Ex:  
-Exploring mental health data and predicting depression status using binary classification and Logistic Regression.
+# Predicting Depression: Exploring Mental Health through Machine Learning 
+This Project explores the use of machine learning to predict depression status using data from kaggle's Exploring Mental Health Data competition.
+ 
 ## Overview
-Mental Health and Human Behavior can be difficult to measure because they are influenced by many factors. I chose this project to better understand how machine learning can identify patterns within mental health data and how accurately it can predict depression status. My focus was to accurately predict depression status based on demographic, lifestyle, academic, and work-related factors. I approached this problem using binary classification with Logistic regression. I explored the relationships between different features, cleaned and prepared the data, and compared the performance of models with and without balanced class weights. The selected model achieved a validation accuracy of 93.86% and final test accuracy of 93.77%.
+Mental Health and Human Behavior can be difficult to measure because they are influenced by many factors. I chose this project to better understand how machine learning can identify patterns within mental health data and how accurately it can predict depression status. My focus was to accurately predict depression status based on demographic, lifestyle, academic, and work-related factors. I approached this problem using binary classification with Logistic regression. I explored the relationships between different features, cleaned and prepared the data, and compared the performance of models with and without balanced class weights. The selected model achieved a validation accuracy of 93.86%, final test accuracy of 93.77%, and Kaggle private score of 93.905%.
 
 ## Summary of Workdone
 
-xx
-
 ### Data
 
-* Data: Tabular data provided in CSV format.
-  * Contains demographic, behavioral, lifestyle, academic, and work-related information.
+Tabular data provided in CSV format.
+Contains demographic, behavioral, lifestyle, academic, and work-related information.
 
 * Labeled trading dataset: 140,700
 * Unlabeled Kaggle Test dataset: 93,800
 * Total: 234,500
   
-* The original training dataset contains 20 columns, including the ID and target variable. After removing ID and Name, 17 input features remained.
+* The original training dataset contains 19 columns, including the ID and target variable. After removing ID and Name, 17 input features remained.
   
 * Main Features Include:
   - Age and Gender
@@ -37,8 +33,8 @@ xx
    
 #### Class Distribution
 
-Depression Status:
-No Depression (0) : 81.83%
+* Depression Status:
+- No Depression (0) : 81.83%
 Depression (1) : 18.17%
 
 The dataset is imbalanced, meaning there are considerably more observations classified as 0 than 1. This was important to consider when evaluating model.
@@ -62,6 +58,7 @@ Before training the models, several steps steps were taken to prepare data:
 - Applied one-hot encoding to convert categorical features into numerical values
 
 Many missing values appeared in features that may not apply to both students and working professionals. Instead of removing these observations, I preserved them while accounting for the missing information.
+
 
 The imputation, scaling, and encoding parameters were learned from the training sample and then applied to the validation and test samples to reduce data leakage.
 
