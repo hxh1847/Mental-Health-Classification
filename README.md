@@ -67,55 +67,113 @@ The imputation, scaling, and encoding parameters were learned from the training 
 Show a few visualization of the data and say a few words about what you see.
 
 ##### Age Distribution
-insert image 
+![Age Distribution](age_distribution.png)
+
 * The depression group generally consisted of younger individuals compared to the no-depression group. This suggest that age may be a useful feature for classification.
 
 ##### Financial Stress
-insert image
-
-* Higher levels of financial stress appeared more frequently among individuals classified with depression
+![Financial Stress](financial_stress.png)
+* Higher levels of financial stress appeared more frequently among individuals classified with depression.
 
 ##### Sleep Duration
-
+![Sleep Duration](sleep_duration.png)
+* Shorter sleep durations were more common within the depression group.
 
 ##### Dietary Habits
-
+![Dietary Habits](dietary_habits.png)
+Unhealthy dietary habits were more represented within the depression group.
 
 ### Problem Formulation
 
+The problem was formulated as a supervised binary classification task.
 
+Input: 17 demographic, behavioral, lifestyle, and environmental features after removing identifying columns.
 
-* Define:
-  * Input / Output
-  * Models
-    * Describe the different models you tried and why.
-  * Loss, Optimizer, other Hyperparameters.
+Output:
+* 0 = No Depression
+* 1 = Depression
+
+### Models
+Three models were evaluated:
+1. Baseline Model (DummyClassifier)
+- Used as a reference point for comparing model performance. It predicted the majority class regardless of the input features.
+2. Logistic Regression
+- This model was selected because target variable is binary. The algorithm learns relationships between the input features and the target variables, uses sigmoid function to estimate the probability of an observation belonging to the positive class.
+3. Balanced Logistic Regression
+- Uses the same algorithm but adjust class weights to account for class imbalance. I included this model to determine if giving greater importance to the minority class would improve the identification of depression cases.
+
+* Parameters |                     Configuration
+- Loss function       |           Log Loss
+- Optimizer           |           LBFGS
+- Regularization      |           L2
+- Regularization Parameter (C) |  1.0
+- Maximum Iterations  |           1,000
+- Convergence Tolerance |        0.0001
+- Standard Model Class Weight   | None
+- Balanced Model Class Weight   | Balanced
+- Data Split Random State       | 42
+
 
 ### Training
+The models were developed using Python Jupyter Notebook on macOS.
+Libraries used:
+- Pandas
+- NumPy
+- Matplotlib
+- Scikit-learn
 
-* Describe the training:
-  * How you trained: software and hardware.
-  * How did training take.
-  * Training curves (loss vs epoch for test/train).
-  * How did you decide to stop training.
-  * Any difficulties? How did you resolve them?
+
+The training dataset was used to learn model parameters, the validation dataset was used to compare model performance, and the internal test dataset was used to evaluate the selected model on unseen data.
+
+Logistic regression was trained using a maximum of 1,000 optimization iterations. Training stopped when the optimizer reached its convergence criteria or the maximum number of iterations.
+
+A main challenge was the imbalance within the target variable. This was addressed by comparing standard Logistic Regression with a model that used balanced class weights. Handling missing values without removing significant portion of the data was another challenge.
+
+****After selecting the best-performing model and completing the internal evaluation, a separate Logistic Regression model was trained using all 140,700 labeled observations to generate the final Kaggle predictions.****
 
 ### Performance Comparison
+The models were evaluated using four performance metrics:
+- Accuracy: Proportion of total predictions that were correct
+- Precision: Proportion of predicted depression cases that positive depression label
+- Recall: proportion of actual positive depression cases correctly identified
+- F1-Score: Mean of precision and recall
 
-* Clearly define the key performance metric(s).
-* Show/compare results in one table.
-* Show one (or few) visualization(s) of results, for example ROC curves.
+Accuracy was the primary evaluation metric because it was the metric used in kaggle competition.
+
+### Validation results 
+
+xx
+
+Standard logistic Regression achieved the highest accuracy, precision, and F1-score.
+
+Balanced Logistic Regression achieved the highest recall, indicating that it was more effective at identifying positive depression cases. However, this also resulted in more false positives and lower overall accuracy.
+
+### Final Internal Test Results
+xx
+
+### Confusion Matrix
+
+### Kaggle Submission results
+xx
 
 ### Conclusions
 
-* State any conclusions you can infer from your work. Example: LSTM work better than GRU.
+The results demonstrate that Logistic Regression can effectively classify depression status within the selected dataset. 
+Standard Logistic regression improved validation accuracy by 12.03% compared to the baseline model and overall achieved the best performance. 
+Although Balance Logistic regression had lower accuracy it identified a greater proportion of depression cases. This highlights the importance of considering multiple evaluation metrics, especially when working with imbalanced mental health data.
+In a real-world mental health setting, recall may specifically be important because failing to identify someone who needs further assessment could have serious consequences. 
+Finally, depression is a complex condition that cannot be fully understood through a limited number of measurable features. The model predicts dataset labels and should not be interpreted as a clinical diagnostic tool.
 
 ### Future Work
-
-* What would be the next thing that you would try.
-* What are some other studies that can be done starting from here.
+Future improvements could include:
+- Comparing Logistic Regression with other classification algorithms, such as Random Forest or Gradient Boosting.
+- Exploring alternative methods for handling missing values and class imbalance.
+- Investigating feature importance to better understand which variables contribute most to predictions
+- Exploring different classifications thresholds to improve the balance between precision and recall
+- Evaluating the model using independently collected, real-world mental health data
 
 ## How to reproduce results
+
 
 * In this section, provide instructions at least one of the following:
    * Reproduce your results fully, including training.
