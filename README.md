@@ -34,16 +34,59 @@ xx
  * The target variable 'Depression', represented by two possible outcomes:
    - 0: No Depression
    - 1: Depression
+   
+#### Class Distribution
+
+Depression Status:
+No Depression (0) : 81.83%
+Depression (1) : 18.17%
+
+The dataset is imbalanced, meaning there are considerably more observations classified as 0 than 1. This was important to consider when evaluating model.
+
+#### Data Split
+Training : 70% (98,490)
+Validation : 15% (21,105)
+Testing : 15% (21,105)
+
+stratified sampling was used to maintain approximately the same class distribution across all three samples.
 
 #### Preprocessing / Clean up
 
-* Describe any manipulations you performed to the data.
+Before training the models, several steps steps were taken to prepare data:
+- Removed the ID and Name columns because they were not considered meaningful predictors.
+- Replaced missing numerical values in academic and work-related features with 0 to represent unavailable information
+- Replaced missing categorical values with "Unknown"
+- Grouped unusual responses in Sleep Duration and Dietary Habits into an "Other" category
+- Used median imputation for remaining missing numerical values
+- Applied standardization to numerical features using StandardScaler
+- Applied one-hot encoding to convert categorical features into numerical values
+
+Many missing values appeared in features that may not apply to both students and working professionals. Instead of removing these observations, I preserved them while accounting for the missing information.
+
+The imputation, scaling, and encoding parameters were learned from the training sample and then applied to the validation and test samples to reduce data leakage.
 
 #### Data Visualization
 
 Show a few visualization of the data and say a few words about what you see.
 
+##### Age Distribution
+insert image 
+* The depression group generally consisted of younger individuals compared to the no-depression group. This suggest that age may be a useful feature for classification.
+
+##### Financial Stress
+insert image
+
+* Higher levels of financial stress appeared more frequently among individuals classified with depression
+
+##### Sleep Duration
+
+
+##### Dietary Habits
+
+
 ### Problem Formulation
+
+
 
 * Define:
   * Input / Output
