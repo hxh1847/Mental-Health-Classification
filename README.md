@@ -57,35 +57,32 @@ Before training the models, several steps steps were taken to prepare data:
 
 Many missing values appeared in features that may not apply to both students and working professionals. Instead of removing these observations, I preserved them while accounting for the missing information.
 
-
 The imputation, scaling, and encoding parameters were learned from the training sample and then applied to the validation and test samples to reduce data leakage.
 
-#### Data Visualization
+## Data Visualization
 
-Show a few visualization of the data and say a few words about what you see.
+#### Age Distribution
 
-##### Age Distribution
-
-![Age Distribution](age_distribution.png)
-
+![Age by Depression Status](Age%20by%20Depression%20Status.png)
+ 
 * The depression group generally consisted of younger individuals compared to the no-depression group. This suggest that age may be a useful feature for classification.
 
-##### Financial Stress
+#### Financial Stress
 
-![Financial Stress](financial_stress.png)
+![Financial Stress by Depression Status](Financial%20Stress%20by%20Depression%20Status.png)
 * Higher levels of financial stress appeared more frequently among individuals classified with depression.
 
-##### Sleep Duration
+#### Sleep Duration
 
-![Sleep Duration](sleep_duration.png)
+![Sleep Duration by Depression Status](Sleep%20Duration%20Status.png)
 * Shorter sleep durations were more common within the depression group.
 
-##### Dietary Habits 
+#### Dietary Habits 
 
-![Dietary Habits](dietary_habits.png)
-Unhealthy dietary habits were more represented within the depression group.
+![Dietary Habits by Depression Status](Dietary%20Habits%20by%20Depression%20Status.png)
+* Unhealthy dietary habits were more represented within the depression group.
 
-### Problem Formulation
+#### Problem Formulation
 
 The problem was formulated as a supervised binary classification task.
 
@@ -174,7 +171,14 @@ Balanced Logistic Regression achieved the highest recall, indicating that it was
 | Depression (1) | 750 | 3,085 |
 
 ### Kaggle Submission results
-xx
+
+| Evaluation Dataset | Accuracy |
+|---|---:|
+| Validation | 93.86% |
+| Internal Testing | 93.77% |
+| Kaggle Public Score | 94.109% |
+| Kaggle Private Score | 93.905% |
+
 
 ### Conclusions
 
