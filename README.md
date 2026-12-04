@@ -11,25 +11,16 @@ Mental Health and Human Behavior can be difficult to measure because they are in
 Tabular data provided in CSV format.
 Contains demographic, behavioral, lifestyle, academic, and work-related information.
 
-* Labeled trading dataset: 140,700
-* Unlabeled Kaggle Test dataset: 93,800
-* Total: 234,500
+
+**Dataset Size**
+
+| Dataset | Observations | Columns |
+|---|---:|---:|
+| Training Dataset | 140,700 | 20 |
+| Kaggle Test Dataset | 93,800 | 19 |
   
 * The original training dataset contains 19 columns, including the ID and target variable. After removing ID and Name, 17 input features remained.
   
-* Main Features Include:
-  - Age and Gender
-  - Academic Pressure and Work Pressure
-  - Financial Stress
-  - Sleep Duration
-  - Dietary Habits
-  - Study and Job Satisfaction
-  - Work/Study Hours
-  - Family History of Mental Illness
-  - History of Suicidal Thoughts
- * The target variable 'Depression', represented by two possible outcomes:
-   - 0: No Depression
-   - 1: Depression
    
 #### Class Distribution
 
@@ -39,23 +30,30 @@ Depression (1) : 18.17%
 
 The dataset is imbalanced, meaning there are considerably more observations classified as 0 than 1. This was important to consider when evaluating model.
 
-#### Data Split
-Training : 70% (98,490)
-Validation : 15% (21,105)
-Testing : 15% (21,105)
 
-stratified sampling was used to maintain approximately the same class distribution across all three samples.
+**Data Splitting**
+
+| Dataset | Percentage | Observations |
+|---|---:|---:|
+| Training | 70% | 98,490 |
+| Validation | 15% | 21,105 |
+| Internal Testing | 15% | 21,105 |
+
+Stratified sampling was used to maintain approximately the same class distribution across all three samples.
 
 #### Preprocessing / Clean up
 
 Before training the models, several steps steps were taken to prepare data:
-- Removed the ID and Name columns because they were not considered meaningful predictors.
-- Replaced missing numerical values in academic and work-related features with 0 to represent unavailable information
-- Replaced missing categorical values with "Unknown"
-- Grouped unusual responses in Sleep Duration and Dietary Habits into an "Other" category
-- Used median imputation for remaining missing numerical values
-- Applied standardization to numerical features using StandardScaler
-- Applied one-hot encoding to convert categorical features into numerical values
+
+| Cleaning Method | Purpose |
+|---|---|
+| Remove ID and Name | Remove irrelevant identifying information |
+| Replace selected missing values with 0 | Represent potentially non-applicable information |
+| Replace missing categorical values with Unknown | Preserve observations |
+| Group unusual categories into Other | Reduce unnecessary categories |
+| Median Imputation | Handle remaining missing numerical values |
+| One-Hot Encoding | Convert categorical features into numerical representations |
+| StandardScaler | Standardize numerical features |
 
 Many missing values appeared in features that may not apply to both students and working professionals. Instead of removing these observations, I preserved them while accounting for the missing information.
 
@@ -67,19 +65,23 @@ The imputation, scaling, and encoding parameters were learned from the training 
 Show a few visualization of the data and say a few words about what you see.
 
 ##### Age Distribution
+
 ![Age Distribution](age_distribution.png)
 
 * The depression group generally consisted of younger individuals compared to the no-depression group. This suggest that age may be a useful feature for classification.
 
 ##### Financial Stress
+
 ![Financial Stress](financial_stress.png)
 * Higher levels of financial stress appeared more frequently among individuals classified with depression.
 
 ##### Sleep Duration
+
 ![Sleep Duration](sleep_duration.png)
 * Shorter sleep durations were more common within the depression group.
 
-##### Dietary Habits
+##### Dietary Habits 
+
 ![Dietary Habits](dietary_habits.png)
 Unhealthy dietary habits were more represented within the depression group.
 
@@ -102,16 +104,18 @@ Three models were evaluated:
 3. Balanced Logistic Regression
 - Uses the same algorithm but adjust class weights to account for class imbalance. I included this model to determine if giving greater importance to the minority class would improve the identification of depression cases.
 
-* Parameters |                     Configuration
-- Loss function       |           Log Loss
-- Optimizer           |           LBFGS
-- Regularization      |           L2
-- Regularization Parameter (C) |  1.0
-- Maximum Iterations  |           1,000
-- Convergence Tolerance |        0.0001
-- Standard Model Class Weight   | None
-- Balanced Model Class Weight   | Balanced
-- Data Split Random State       | 42
+
+**Loss Function, Optimizer, and Hyperparameters**
+
+| Parameter | Logistic Regression | Balanced Logistic Regression |
+|---|---|---|
+| Loss Function | Log Loss | Weighted Log Loss |
+| Optimizer | LBFGS | LBFGS |
+| Regularization | L2 | L2 |
+| C | 1.0 | 1.0 |
+| Maximum Iterations | 1000 | 1000 |
+| Tolerance | 0.0001 | 0.0001 |
+| Class Weight | None | Balanced |
 
 
 ### Training
@@ -122,14 +126,12 @@ Libraries used:
 - Matplotlib
 - Scikit-learn
 
-
 The training dataset was used to learn model parameters, the validation dataset was used to compare model performance, and the internal test dataset was used to evaluate the selected model on unseen data.
 
 Logistic regression was trained using a maximum of 1,000 optimization iterations. Training stopped when the optimizer reached its convergence criteria or the maximum number of iterations.
 
 A main challenge was the imbalance within the target variable. This was addressed by comparing standard Logistic Regression with a model that used balanced class weights. Handling missing values without removing significant portion of the data was another challenge.
-
-****After selecting the best-performing model and completing the internal evaluation, a separate Logistic Regression model was trained using all 140,700 labeled observations to generate the final Kaggle predictions.****
+After selecting the best-performing model and completing the internal evaluation, a separate Logistic Regression model was trained using all 140,700 labeled observations to generate the final Kaggle predictions.
 
 ### Performance Comparison
 The models were evaluated using four performance metrics:
@@ -140,18 +142,36 @@ The models were evaluated using four performance metrics:
 
 Accuracy was the primary evaluation metric because it was the metric used in kaggle competition.
 
-### Validation results 
+#### Validation Results
 
-xx
+| Model | Accuracy | Precision | Recall | F1-Score |
+|---|---:|---:|---:|---:|
+| Baseline | 81.83% | 0.00% | 0.00% | 0.00% |
+| Logistic Regression | 93.86% | 84.27% | 81.43% | 82.83% |
+| Balanced Logistic Regression | 91.55% | 70.26% | 92.72% | 79.95% |
 
 Standard logistic Regression achieved the highest accuracy, precision, and F1-score.
 
 Balanced Logistic Regression achieved the highest recall, indicating that it was more effective at identifying positive depression cases. However, this also resulted in more false positives and lower overall accuracy.
 
 ### Final Internal Test Results
-xx
+
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 93.77% |
+| Precision (Depression) | 84.52% |
+| Recall (Depression) | 80.44% |
+| F1-Score (Depression) | 82.43% |
+| Total Observations | 21,105 |
+| Correct Predictions | 19,790 |
+| Incorrect Predictions | 1,315 |
+
 
 ### Confusion Matrix
+| Actual / Predicted | No Depression (0) | Depression (1) |
+|---|---:|---:|
+| No Depression (0) | 16,705 | 565 |
+| Depression (1) | 750 | 3,085 |
 
 ### Kaggle Submission results
 xx
@@ -174,37 +194,47 @@ Future improvements could include:
 
 ## How to reproduce results
 
-
-* In this section, provide instructions at least one of the following:
-   * Reproduce your results fully, including training.
-   * Apply this package to other data. For example, how to use the model you trained.
-   * Use this package to perform their own study.
-* Also describe what resources to use for this package, if appropirate. For example, point them to Collab and TPUs.
-
 ### Overview of files in repository
-
+| File | Description |
+|---|---|
+| mental.health.ipynb | Complete machine learning project and Python code |
+| README.md | Project documentation and results |
+| submission.csv | Final predictions submitted to Kaggle |
+| requirements.txt | Required Python libraries |
+| images/png | Project visualizations and evaluation results |
 * 
 * Note that all of these notebooks should contain enough text for someone to understand what is happening.
 
 ### Software Setup
-* List all of the required packages.
-* If not standard, provide or point to instruction for installing the packages.
-* Describe how to install your package.
+This project requires Python and Jupyter Notebook.
+- Install the required libraries using:
+  pip install pandas numpy matplotlib scikit-learn jupyter 
 
 ### Data
 
-* Point to where they can download the data.
-* Lead them through preprocessing steps, if necessary.
+Download the dataset from the Exploring Mental Health Data competition.
+The following files are required:
+- train.csv
+- test.csv
+- sample_submission.csv
+Place downloaded files in same directory as Jupyter Notebook.
 
 ### Training
-
-* Describe how to train the model
+1. Open Jupyter Notebook
+2. Run cells in order
+3. Complete exploratory analysis and preprocessing sections
+4. Split the data into training, validation, and internal test datasets
+5. Train the baseline, Logistic Regression, and Balanced Logistic Regression models
+6. Compare model performance and select best-performed model
 
 #### Performance Evaluation
 
-* Describe how to run the performance evaluation.
 
 
 ## Citations
 
-* Provide any references.
+- Kaggle.Exploring Mental Health Data — https://www.kaggle.com/competitions/playground-series-s4e11
+- Scikit-learn
+- Pandas
+- Matplotlib
+- Claude 
