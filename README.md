@@ -27,7 +27,7 @@ Contains demographic, behavioral, lifestyle, academic, and work-related informat
 
 * Depression Status:
 - No Depression (0) : 81.83%
-Depression (1) : 18.17%
+- Depression (1) : 18.17%
 
 The dataset is imbalanced, meaning there are considerably more observations classified as 0 than 1. This was important to consider when evaluating model.
 
