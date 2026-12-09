@@ -165,10 +165,8 @@ Balanced Logistic Regression achieved the highest recall, indicating that it was
 
 
 ### Confusion Matrix
-| Actual / Predicted | No Depression (0) | Depression (1) |
-|---|---:|---:|
-| No Depression (0) | 16,705 | 565 |
-| Depression (1) | 750 | 3,085 |
+
+![Confusion Matrix](Confusion_Matrix.png) 
 
 ### Kaggle Submission results
 
