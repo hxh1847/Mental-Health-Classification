@@ -2,7 +2,8 @@
 This Project explores the use of machine learning to predict depression status using data from kaggle's Exploring Mental Health Data competition.
  
 ## Overview
-Mental Health and Human Behavior can be difficult to measure because they are influenced by many factors. I chose this project to better understand how machine learning can identify patterns within mental health data and how accurately it can predict depression status. My focus was to accurately predict depression status based on demographic, lifestyle, academic, and work-related factors. I approached this problem using binary classification with Logistic regression. I explored the relationships between different features, cleaned and prepared the data, and compared the performance of models with and without balanced class weights. The selected model achieved a validation accuracy of 93.86%, final test accuracy of 93.77%, and Kaggle private score of 93.905%.
+Mental Health and Human Behavior can be difficult to measure because they are influenced by many factors. I chose this project to better understand how machine learning can identify patterns within mental health data and how accurately it can predict depression status. My focus was to accurately predict depression status based on demographic, lifestyle, academic, and work-related factors. I approached this problem using binary classification with Logistic regression. I explored the relationships between different features, cleaned and prepared the data, and compared the performance of models with and without balanced class weights. The selected model achieved a validation accuracy of 93.86%, final test accuracy of 93.77%, and Kaggle private score of 93.905%. While the model performed well, I also wanted to understand its limitations and recognize that predicting depression status from a dataset is not the same as diagnosing depression in real life.
+
 
 ## Summary of Workdone
 
