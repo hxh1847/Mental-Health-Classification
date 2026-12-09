@@ -19,7 +19,7 @@ Contains demographic, behavioral, lifestyle, academic, and work-related informat
 | Training Dataset | 140,700 | 20 |
 | Kaggle Test Dataset | 93,800 | 19 |
   
-* The original training dataset contains 19 columns, including the ID and target variable. After removing ID and Name, 17 input features remained.
+* The original training dataset contains 20 columns, including the ID and target variable. After removing ID and Name, 17 input features remained.
   
    
 #### Class Distribution
