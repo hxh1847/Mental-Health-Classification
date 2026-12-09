@@ -238,5 +238,3 @@ Place downloaded files in same directory as Jupyter Notebook.
 - Kaggle.Exploring Mental Health Data — https://www.kaggle.com/competitions/playground-series-s4e11
 - Scikit-learn
 - Pandas
-- Matplotlib
-- Claude 
