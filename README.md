@@ -1,4 +1,4 @@
-# Predicting Depression: Exploring Mental Health through Machine Learning 
+# Predicting Depression
 This Project explores the use of machine learning to predict depression status using data from kaggle's Exploring Mental Health Data competition.
  
 ## Overview
