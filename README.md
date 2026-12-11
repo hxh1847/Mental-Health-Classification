@@ -12,6 +12,26 @@ Mental Health and Human Behavior can be difficult to measure because they are in
 Tabular data provided in CSV format.
 Contains demographic, behavioral, lifestyle, academic, and work-related information.
 
+Numerical Features
+1. Age
+2. Academic Pressure
+3. Work Pressure
+4. CGPA
+5. Study Satisfaction
+6. Job Satisfaction
+7. Work/Study Hours
+8. Financial Stress
+
+Categorical Features 
+1. Gender
+2. City
+3. Working Professional or Student
+4. Profession
+5. Sleep Duration
+6. Dietary Habits
+7. Degree
+8. Have you ever had suicidal thoughts ?
+9. Family History of Mental Illness
 
 **Dataset Size**
 
